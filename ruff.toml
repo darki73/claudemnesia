@@ -1,0 +1,42 @@
+target-version = "py312"
+line-length = 120
+
+[lint]
+select = [
+    "E",      # pycodestyle errors
+    "W",      # pycodestyle warnings
+    "F",      # pyflakes
+    "I",      # isort
+    "N",      # pep8-naming
+    "UP",     # pyupgrade
+    "B",      # flake8-bugbear
+    "SIM",    # flake8-simplify
+    "TCH",    # flake8-type-checking
+    "RUF",    # ruff-specific rules
+    "PTH",    # flake8-use-pathlib
+    "PL",     # pylint
+    "PERF",   # perflint
+    "S",      # flake8-bandit (security)
+]
+ignore = [
+    "E501",     # line length — handled by the formatter
+    "E402",     # module-import-not-at-top — the MCP server configures logging/env before importing FastMCP
+    "PLC0415",  # import-outside-top-level — lazy imports keep optional/heavy deps off startup
+    "PLR0913",  # too many arguments — recall / MCP tool handlers expose many params by design
+    "PLR0911",  # too many return statements — the CLI verb dispatcher branches a lot
+    "PLR0912",  # too many branches — ditto
+    "PLR0915",  # too many statements
+    "PLR2004",  # magic-value comparison — too noisy for threshold / policy constants
+    "PERF401",  # manual-list-comprehension — some loops build dicts with interleaved logic
+    "SIM108",   # ternary vs if/else — a readability preference
+    "SIM905",   # split-static-string — a split word-list reads better than a long literal (stopwords)
+    "S101",     # assert — used throughout the test suite
+    "S112",     # try-except-continue — cross-conversation sweeps intentionally skip unreadable transcripts
+]
+
+[lint.isort]
+known-first-party = ["claudemnesia"]
+
+[format]
+quote-style = "double"
+indent-style = "space"
